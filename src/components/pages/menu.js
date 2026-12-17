@@ -18,9 +18,6 @@ import DataMenu from "../../menu.json";
 
 import BtnAdd from "../btn_add";
 
-
-
-
 class Menu extends Component {
   constructor(props) {
     super(props);

@@ -4,17 +4,17 @@ import { withRouter } from "react-router-dom";
 
 
 class Pagar extends Component {
-  
- 
-  onClick = e =>{
-            
-          
-    e.preventDefault();
-    const {history} = this.props
-      
-      history.push(this.props.ruta);
+  constructor(props) {
+    super(props);
+    this.onClick = this.onClick.bind(this);
+  }
 
-   }
+  onClick(e) {
+    e.preventDefault();
+    const { history } = this.props;
+
+    history.push(this.props.ruta);
+  }
      
   render() {
     return (

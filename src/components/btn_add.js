@@ -5,30 +5,41 @@ class BtnAdd extends Component {
   constructor(props) {
     super(props);
     this.state = {
-    orden:[]
-
+      orden: [],
     };
+    this.addOrden = this.addOrden.bind(this);
+    this.deleteOrden = this.deleteOrden.bind(this);
   }
 
-  addOrden = e => {
+  addOrden(e) {
     e.preventDefault();
-    // localStorage.setItem("type", JSON.stringify(this.props.valueType));
-    // localStorage.setItem("option", JSON.stringify(this.props.valueOption));
-    // localStorage.setItem("quantity", JSON.stringify(this.props.quantity));
-    // localStorage.setItem("coment", JSON.stringify(this.props.coment));
-    let { orden } = this.state;
-    orden.push({
-      type: this.props.valueType,
-      option: this.props.valueOption,
-      quantity: this.props.quantity
-    });
+    const nuevaOrden = [
+      ...this.state.orden,
+      {
+        type: this.props.valueType,
+        option: this.props.valueOption,
+        quantity: this.props.quantity,
+      },
+    ];
 
     this.setState({
-      orden: orden
+      orden: nuevaOrden,
     });
-    //AQUI SE GUARDA EN LOCAL STORAGE UN OBJETO CADA QUE DAS CLICK EN AÑADIR A LA ORDEN
-    localStorage.setItem("orden", JSON.stringify(this.state.orden));
-  };
+
+    localStorage.setItem("orden", JSON.stringify(nuevaOrden));
+  }
+
+  deleteOrden(index) {
+    const nuevaOrden = [...this.state.orden];
+
+    nuevaOrden.splice(index, 1);
+
+    this.setState({
+      orden: nuevaOrden,
+    });
+
+    localStorage.setItem("orden", JSON.stringify(nuevaOrden));
+  }
 
   render() {
     return (
@@ -41,7 +52,7 @@ class BtnAdd extends Component {
           {this.props.btntext}
         </button>
 
-        <ItemList itemName={this.state.orden} />
+        <ItemList itemName={this.state.orden} deleteOrden={this.deleteOrden} />
         {/* itemName cambia según el nombre del producto que se añada */}
       </div>
     );

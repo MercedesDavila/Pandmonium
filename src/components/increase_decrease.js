@@ -1,27 +1,26 @@
 import React, { Component } from "react";
 
 class InputIncreaseDecrease extends Component {
-  state = {
-    counter: 0
-  };
+  constructor(props) {
+    super(props);
+    this.state = {
+      counter: 0
+    };
+    this.Increase = this.Increase.bind(this);
+    this.Decrease = this.Decrease.bind(this);
+  }
 
-  Increase = () => {
-    if (this.state.counter >= 0) {
-      this.setState({ counter: this.state.counter + 1 });
-      this.props.ChangeQuantity(this.state.counter + 1);
-    } else {
-      this.setState({ counter: 0 });
-    }
-  };
+  Increase() {
+    const newCounter = this.state.counter + 1;
+    this.setState({ counter: newCounter });
+    this.props.ChangeQuantity(newCounter);
+  }
 
-  Decrease = () => {
-    if (this.state.counter > 0) {
-      this.setState({ counter: this.state.counter - 1 });
-      this.props.ChangeQuantity(this.state.counter - 1);
-    } else {
-      this.setState({ counter: 0 });
-    }
-  };
+  Decrease() {
+    const newCounter = Math.max(0, this.state.counter - 1);
+    this.setState({ counter: newCounter });
+    this.props.ChangeQuantity(newCounter);
+  }
 
   render() {
     return (
@@ -33,6 +32,7 @@ class InputIncreaseDecrease extends Component {
           type="number"
           className="pizza-input"
           value={this.state.counter}
+          readOnly
         ></input>
         <button
           type="button"

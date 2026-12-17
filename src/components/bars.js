@@ -1,11 +1,17 @@
 import React, { Component } from "react";
 
 class Bars extends Component {
-  state = {
-    background: null
-  };
+  constructor(props) {
+    super(props);
+    this.state = {
+      background: null
+    };
 
-  changeColor = () => {
+    this.changeColor = this.changeColor.bind(this);
+    this.handleChange = this.handleChange.bind(this);
+  }
+
+  changeColor() {
     if (this.state.background == null) {
       this.setState({
         background: "#39bf4d"
@@ -15,14 +21,16 @@ class Bars extends Component {
         background: null
       });
     }
-  };
+  }
 
-  handleChange = e => {
+  handleChange(e) {
     const title = this.props.number;
-    // console.log(title);
-    this.changeColor();
-    this.props.changeTitle(title, this.state.background);
-  };
+    const background = this.state.background == null ? "#39bf4d" : null;
+
+    this.setState({ background: background });
+    this.props.changeTitle(title, background);
+  }
+
   render() {
     return (
       <button

@@ -3,12 +3,11 @@ import Delete from "../components/ux_resources/delete.png";
 
 
 class ItemList extends Component {
-  deleteOrden = () => {};
+  deleteOrden() {
+    
+  }
   // componentWillMount =() =>{}
   
-  
-  
-
   render() {
     return (
       <div>
@@ -28,8 +27,8 @@ class ItemList extends Component {
                   <td>{producto.option}</td>
                   <td>x {producto.quantity}</td>
                   <td>
-                    <button onClick={this.deleteOrden}>
-                      <img src={Delete} alt="Eliminar"></img>
+                    <button onClick={() => this.props.deleteOrden(i)}>
+                      <img src={Delete} alt="Eliminar" />
                     </button>
                   </td>
                 </tr>

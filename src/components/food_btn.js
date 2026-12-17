@@ -1,25 +1,23 @@
 import React, { Component } from "react";
 
 class FoodBtn extends Component {
-  state = {
-    background: null
-  };
+  constructor(props) {
+    super(props);
+    this.state = {
+      background: null
+    };
+    this.onClick = this.onClick.bind(this);
+  }
 
-  changeColor = () => {
-    if (this.state.background === null) {
-      this.setState({
-        background: "#a8c82f"
-      });
-    } else if (this.state.background === "#a8c82f") {
-      this.setState({
-        background: null
-      });
-    }
-  };
-  onClick = () => {
+  onClick() {
     this.changeColor();
-    this.props.getIndex(this.props.indice, this.state.background);
-  };
+  }
+  
+  changeColor() {
+    const background = this.state.background === null ? "#a8c82f" : null;
+    this.setState({background});
+    this.props.getIndex(this.props.indice, background);
+  }
 
   render() {
     return (

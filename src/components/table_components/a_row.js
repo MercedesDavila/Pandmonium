@@ -2,17 +2,32 @@ import React, { Component } from "react";
 
 class AddRow extends Component {
   render() {
-    return (
-      <tr>
-        
-        <td>{this.props.completeArray}</td>
-        {/* {this.props.completeArray.map((x,index)=>{
-          return(<p key={index}>{x}</p>);
-        })} */}
+    let productos = [];
 
-        
-      </tr>
+    try {
+      productos = typeof this.props.completeArray  === "string" 
+      ? JSON.parse(this.props.completeArray  || [])
+      : this.props.completeArray || [];
+    }
+    catch (error) {
+      console.error("Error interpretando la orden:", error);
+    }
+    if (!Array.isArray(productos)) {
+      productos = [];
+    }
+
+        return (
+      <>
+        {productos.map((producto, index) => (
+          <tr key={index}>
+            <td>{producto.type}</td>
+            <td>{producto.option}</td>
+            <td>{producto.quantity}</td>
+          </tr>
+        ))}
+      </>
     );
+    
   }
 }
 

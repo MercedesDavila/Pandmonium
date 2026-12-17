@@ -8,21 +8,18 @@ class Places extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      number: null
+      number: null,
+      selectedTable: null
     };
+    this.changeTitle = this.changeTitle.bind(this);
   }
 
-  changeTitle = (title, background) => {
-    if (background == null) {
+  changeTitle(title) {
       this.setState({
-        number: title
+        number: title,
+        selectedTable: title
       });
-    } else {
-      this.setState({
-        number: null
-      });
-    }
-  };
+  }
 
   render() {
     return (
@@ -35,16 +32,19 @@ class Places extends Component {
               number="1"
               CSSclass="bars-btn"
               changeTitle={this.changeTitle}
+              selectedTable={this.state.selectedTable}  
             />
             <TableBar
               number="2"
               CSSclass="bars-btn"
               changeTitle={this.changeTitle}
+              selectedTable={this.state.selectedTable}  
             />
             <TableBar
               number="3"
               CSSclass="bars-btn"
               changeTitle={this.changeTitle}
+              selectedTable={this.state.selectedTable}  
             />
           </div>
 
@@ -53,16 +53,19 @@ class Places extends Component {
               number="MESA 1"
               CSSclass="table-btn"
               changeTitle={this.changeTitle}
+              selectedTable={this.state.selectedTable}  
             />
             <TableBar
               number="MESA 2"
               CSSclass="table-btn"
               changeTitle={this.changeTitle}
+              selectedTable={this.state.selectedTable}  
             />
             <TableBar
               number="MESA 3"
               CSSclass="table-btn"
               changeTitle={this.changeTitle}
+              selectedTable={this.state.selectedTable}  
             />
           </div>
 
@@ -71,26 +74,31 @@ class Places extends Component {
               number="4"
               CSSclass="bars-btn"
               changeTitle={this.changeTitle}
+              selectedTable={this.state.selectedTable}  
             />
             <TableBar
               number="5"
               CSSclass="bars-btn"
               changeTitle={this.changeTitle}
+              selectedTable={this.state.selectedTable}  
             />
             <TableBar
               number="6"
               CSSclass="bars-btn"
               changeTitle={this.changeTitle}
+              selectedTable={this.state.selectedTable}  
             />
             <TableBar
               number="7"
               CSSclass="bars-btn"
               changeTitle={this.changeTitle}
+              selectedTable={this.state.selectedTable}  
             />
             <TableBar
               number="8"
               CSSclass="bars-btn"
               changeTitle={this.changeTitle}
+              selectedTable={this.state.selectedTable}  
             />
           </div>
 
@@ -99,17 +107,20 @@ class Places extends Component {
               number="MESA 4"
               CSSclass="table-btn"
               changeTitle={this.changeTitle}
+              selectedTable={this.state.selectedTable}
             />
             <TableBar
               number="MESA 5"
               CSSclass="table-btn"
               changeTitle={this.changeTitle}
+              selectedTable={this.state.selectedTable}
             />
           </div>
           <TableBar
             number="Para llevar"
             CSSclass="to-go-btn"
             changeTitle={this.changeTitle}
+            selectedTable={this.state.selectedTable}
           />
         </div>
 

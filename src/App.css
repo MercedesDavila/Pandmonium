@@ -817,8 +817,8 @@ table {
   }
 
   .btn-inc-dec {
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
     font-size: 34px;
     font-weight: 900;
     background-color: transparent;
@@ -858,7 +858,7 @@ table {
   }
 
   .people-number-detail {
-    height: 57px;
+    height: 80px;
     text-align: end;
     padding-top: 4px;
     font-weight: 800;

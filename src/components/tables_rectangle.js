@@ -2,10 +2,9 @@ import React, { Component } from "react";
 
 
 class TablesRectangle extends Component {
-  onClick = (e) =>{
-    console.log(e.target.name)
-    let value= e.target.name;
-    localStorage.setItem('nametable', value);
+  onClick(e) {
+    let value = e.target.name;
+    localStorage.setItem("nametable", value);
   }
 
   render() {

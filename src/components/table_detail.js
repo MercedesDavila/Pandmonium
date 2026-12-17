@@ -8,7 +8,9 @@ class TableDetail extends Component {
       <table>
         <thead>
           <tr>
-            <th>Concepto Detalle Cantidad</th>
+            <th>Concepto</th>
+            <th>Detalle</th>
+            <th>Cantidad</th>
           </tr>
         </thead>
         <tbody>

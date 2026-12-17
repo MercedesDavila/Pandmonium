@@ -4,15 +4,17 @@ import Input from "../components/input";
 import BtnGreen from "../components/btn_green";
 
 class FormNameNumber extends Component {
-  state = {
-    num: 0,
-    name: ""
-  };
+  constructor(props) {
+    super(props);
+    this.state = {
+      num: 0,
+      name: ""
+    };
+  }
 
   onChangeName = e => {
     this.setState({
-      name: e.target.value,
-      number: e.target.value
+      name: e.target.value
     });
   };
 

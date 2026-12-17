@@ -10,8 +10,8 @@ class PizzaMenu extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      valueType: '',
-      valueoption: '',
+      valueType: "",
+      valueoption: "",
       
     };
   }

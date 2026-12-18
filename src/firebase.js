@@ -3,6 +3,12 @@ import "firebase/auth";
 import "firebase/firestore";
 const settings = {experimentalForceLongPolling: true};
 const config = {
+  apiKey: "AIzaSyA1BTbsvBD4Xlhva8P3PSN0FvsFM8s44I8",
+  authDomain: "pandmonium-c1fc7.firebaseapp.com",
+  projectId: "pandmonium-c1fc7",
+  storageBucket: "pandmonium-c1fc7.firebasestorage.app",
+  messagingSenderId: "655019172186",
+  appId: "1:655019172186:web:35ebad78920565f27c5363"
 };
 
 firebase.initializeApp(config);

@@ -26,25 +26,29 @@ export const signInAnonymously = async () => {
 
 export const validateAccessCode = async (code) => {
   try {
+    console.log("Proyecto Firebase:", firebase.app().options.projectId);
+
     const doc = await firebase
       .firestore()
       .collection("settings")
       .doc("access")
       .get();
 
+    console.log("Documento encontrado:", doc.exists);
+
     if (!doc.exists) {
-      console.error("No existe settings/access");
       return false;
     }
 
     const data = doc.data();
 
     console.log("Código recibido:", JSON.stringify(code.trim()));
-    console.log("Código en Firestore:", JSON.stringify(data.code));
-    console.log("Estado enabled:", data.enabled);
+    console.log("Código Firestore:", JSON.stringify(data.code));
+    console.log("Enabled:", data.enabled);
 
     return data.enabled === true &&
       data.code === code.trim();
+
   } catch (error) {
     console.error("Error validando código:", error);
     throw error;

@@ -1,51 +1,58 @@
-/* eslint-disable array-callback-return */
+
 /* eslint-disable no-restricted-globals */
 
-var CACHE_NAME = 'pwa-task-manager';
+var CACHE_NAME = 'pandemonium-v2';
+
 var urlsToCache = [
   '/',
   '/completed'
 ];
 
-// Install a service worker
+// Install service worker
 self.addEventListener('install', event => {
-  // Perform install steps
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(function(cache) {
+      .then(cache => {
         console.log('Opened cache');
         return cache.addAll(urlsToCache);
       })
+      .then(() => self.skipWaiting())
   );
 });
 
 // Cache and return requests
 self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') {
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request)
-      .then(function(response) {
-        // Cache hit - return response
+      .then(response => {
         if (response) {
           return response;
         }
+
         return fetch(event.request);
-      }
-    )
+      })
   );
 });
 
-// Update a service worker
+// Activate service worker
 self.addEventListener('activate', event => {
-  var cacheWhitelist = ['pwa-task-manager'];
   event.waitUntil(
-    caches.keys().then(cacheNames => {
-      return Promise.all(
-        cacheNames.map(cacheName => {
-          if (cacheWhitelist.indexOf(cacheName) === -1) {
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    })
+    caches.keys()
+      .then(cacheNames => {
+        return Promise.all(
+          cacheNames.map(cacheName => {
+            if (cacheName !== CACHE_NAME) {
+              return caches.delete(cacheName);
+            }
+
+            return Promise.resolve();
+          })
+        );
+      })
+      .then(() => self.clients.claim())
   );
 });

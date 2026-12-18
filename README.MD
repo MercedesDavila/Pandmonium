@@ -225,7 +225,7 @@ Solo necesitas un navegador y click en el siguiente link:
 
 [Pan D'monium](https://mercedesdavila.github.io/Pandmonium/).
 
-Ingresar con el código : 123456
+Ingresar con el código : PAND-2026-XYZ
 
 
 
